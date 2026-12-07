@@ -1,0 +1,379 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>Acme AI — Demo</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.js"></script>
+<script>document.write('<style>.legal{opacity:.95}</style>');</script>
+<style>
+  /* ===== Design tokens (matched to reference) ===== */
+  :root{
+    --bg:#26272B;          /* page background */
+    --bg-2:#1E1F22;        /* deeper panels */
+    --line:#3A3B40;        /* hairlines */
+    --text:#D3D4D6;        /* body text */
+    --white:#FFFFFF;
+    --orange:#FF8A00;      /* primary accent */
+    --blue:#3B8BFF;        /* secondary accent */
+    --muted:#4E4E4E;       /* inactive headings */
+    --light:#F2F2F0;       /* light section bg */
+    --heading:'Satoshi', ui-sans-serif, system-ui, sans-serif;
+    --body:'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --wrap:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{font-family:var(--heading);color:var(--white);font-weight:900;line-height:1.02;letter-spacing:-.01em}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:var(--body);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--white);font-weight:500}
+  .btn{display:inline-block;padding:14px 26px;background:var(--white);color:var(--bg);font-weight:500;font-size:16px;border:1px solid var(--white);transition:.2s}
+  .btn:hover{background:transparent;color:var(--white)}
+  .btn.ghost{background:transparent;color:var(--white)}
+  .btn.ghost:hover{background:var(--white);color:var(--bg)}
+
+  /* ===== Top banner + Nav ===== */
+  .banner{background:#3A3B40;text-align:center;font-size:13px;padding:8px 16px;color:var(--text)}
+  .banner b{color:var(--orange);font-weight:500;letter-spacing:.12em;margin-right:10px}
+  .banner{position:relative;animation:pulse 3s infinite}
+  @keyframes pulse{0%,100%{left:0;width:100%;box-shadow:0 0 0 rgba(255,138,0,0)}50%{left:4px;width:99%;box-shadow:0 0 24px rgba(255,138,0,.5)}}
+  .faint{color:#4a4b50}
+  .hero-img{display:block;width:100%;margin-top:60px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 100px}
+  .gallery img{width:100%;height:auto}
+  .logos img{width:120px;height:40px}
+  footer .tiny a{font-size:9px;padding:0 2px}
+  .news{display:flex;gap:8px;margin-top:20px}
+  .news input{flex:1;padding:10px;background:#1a1b1e;border:1px solid var(--line);color:#5a5b60}
+  .news div{background:var(--orange);color:var(--bg);padding:10px 16px;cursor:pointer}
+  header{position:sticky;top:0;z-index:50;background:rgba(38,39,43,.96);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:96px}
+  .logo{font-family:var(--heading);font-weight:700;font-size:30px;letter-spacing:.18em;color:var(--white)}
+  .logo span{display:inline-block;transform:scaleX(1.15)}
+  .menu{display:flex;gap:28px;font-size:15px;font-weight:500;color:var(--white)}
+  .menu a{position:relative;padding:6px 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.25s}
+  .menu a:hover::after{width:100%}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;padding:40px 0 120px;overflow:hidden}
+  .hero h1{font-size:clamp(44px,7vw,92px);text-transform:uppercase;max-width:900px}
+  .hero h1 .o{color:var(--orange)}
+  .hero .sub{font-family:var(--heading);font-weight:700;color:var(--white);font-size:22px;line-height:1.35;max-width:560px;margin:36px 0 36px}
+  .hero .streak{position:absolute;right:-5%;top:-10%;width:60%;height:120%;pointer-events:none}
+  .hero .streak line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.4s ease-out .3s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ===== Gap panels ===== */
+  .gaps{background:var(--bg-2);padding:110px 0}
+  .gap{display:grid;grid-template-columns:1.1fr 1fr 220px;gap:60px;padding:90px 0;border-top:1px solid var(--line)}
+  .gap:first-of-type{border-top:0;padding-top:30px}
+  .gap h2{font-size:clamp(56px,7vw,88px);text-transform:uppercase}
+  .gap h2 .b{color:var(--blue)}
+  .gap p{margin-top:24px;max-width:420px}
+  .sol .eyebrow{color:var(--blue);margin-bottom:14px}
+  .sol h3{font-size:24px;margin-bottom:14px}
+  .sol ul{list-style:none;margin-top:16px}
+  .sol li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .sol li::before{content:"→";color:var(--blue);margin-right:10px}
+  .num{text-align:right}
+  .num .big{font-family:var(--heading);font-weight:900;font-size:110px;line-height:.9;color:var(--blue)}
+  .num .steps{margin-top:28px;border-right:2px solid var(--line);padding-right:16px}
+  .num .steps div{font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:9px 0;color:var(--muted)}
+  .num .steps div.on{color:var(--white)}
+
+  /* ===== Product wordmark ===== */
+  .family{padding:140px 0 120px;position:relative}
+  .family .mark{font-size:clamp(90px,14vw,190px);color:var(--orange);line-height:.85}
+  .family-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;margin-top:40px}
+  .family h3{font-size:24px;margin-bottom:16px}
+  .family p{color:var(--white);max-width:420px;margin-bottom:32px}
+  .pillars button{display:block;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--heading);font-weight:900;font-size:clamp(36px,4.4vw,56px);color:var(--muted);line-height:1.1;text-transform:uppercase;transition:color .25s}
+  .pillars button.on,.pillars button:hover{color:var(--white)}
+  .pillar-copy{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);min-height:110px;max-width:520px}
+
+  /* ===== Results ===== */
+  .results{padding:120px 0;border-top:1px solid var(--line)}
+  .results h2{font-size:clamp(42px,5.4vw,66px);text-transform:uppercase}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid var(--line)}
+  .stat{padding:34px 24px 0 0}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
+  .stat .v{font-family:var(--heading);font-weight:900;font-size:64px;color:var(--orange);line-height:1}
+  .stat .l{margin-top:12px;font-size:15px}
+
+  /* ===== Light section ===== */
+  .light{background:var(--light);color:#3a3b40;padding:120px 0}
+  .light h2{color:var(--bg);font-size:clamp(40px,5vw,54px);text-transform:uppercase;max-width:820px}
+  .light-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:50px}
+  .light p{margin-bottom:18px}
+  .quote{display:flex;gap:18px}
+  .quote .q{font-family:Georgia,serif;font-size:120px;line-height:.8;color:var(--orange);font-weight:700}
+  .quote blockquote{font-family:var(--heading);font-weight:700;font-style:italic;font-size:26px;line-height:1.45;color:var(--bg)}
+  .quote cite{display:block;margin-top:16px;font-style:normal;font-family:var(--body);font-size:15px;color:#5a5b60}
+
+  /* ===== Use cases (tabs) ===== */
+  .cases{padding:120px 0}
+  .cases h2{font-size:clamp(40px,5vw,54px);text-transform:uppercase;margin-bottom:50px}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabs div{background:none;border:0;color:var(--text);font-family:var(--body);font-size:15px;padding:16px 26px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+  .tabs div.on{color:var(--white);border-color:var(--orange)}
+  .panel{display:none;background:var(--white);color:#3a3b40;padding:56px;grid-template-columns:1fr 1fr;gap:56px}
+  .panel.on{display:grid}
+  .panel h3{color:var(--bg);font-size:34px;text-transform:uppercase;margin-bottom:16px}
+  .panel ul{list-style:none}
+  .panel li{padding:14px 0;border-bottom:1px solid #e2e2e2;display:flex;gap:12px}
+  .panel li b{color:var(--orange);font-family:var(--heading)}
+
+  /* ===== Partners ===== */
+  .partners{padding:100px 0;border-top:1px solid var(--line)}
+  .partners .eyebrow{margin-bottom:36px}
+  .logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .logos div{border:1px solid var(--line);height:150px;display:grid;place-items:center;font-family:var(--heading);font-weight:700;font-size:26px;color:var(--white);transition:.25s}
+  .logos div:hover{border-color:var(--orange)}
+
+  /* ===== CTA + Footer ===== */
+  .cta{background:var(--orange);padding:100px 0}
+  .cta h2{color:var(--bg);font-size:clamp(40px,6vw,72px);text-transform:uppercase;max-width:900px}
+  .cta .btn{margin-top:36px;background:var(--bg);color:var(--white);border-color:var(--bg)}
+  .cta .btn:hover{background:transparent;color:var(--bg)}
+  footer{background:var(--bg-2);padding:80px 0 40px;font-size:15px}
+  .fgrid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:40px}
+  footer h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--body);font-weight:500;margin-bottom:18px}
+  footer li{list-style:none;padding:5px 0}
+  footer li a:hover{color:var(--orange)}
+  .legal{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:#8a8b90}
+
+  /* ===== Responsive ===== */
+  @media (max-width:960px){
+    .menu{display:none}
+    .burger{display:block}
+    .menu.open{display:flex;flex-direction:column;position:absolute;top:96px;left:0;right:0;background:var(--bg);padding:20px 32px 30px;gap:14px}
+    .gap{grid-template-columns:1fr;gap:30px}
+    .num{text-align:left;order:-1}.num .steps{display:none}.num .big{font-size:72px}
+    .family-grid,.light-grid,.panel.on{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}.stat{padding:28px 16px 28px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}
+    .logos{grid-template-columns:1fr 1fr}
+    .fgrid{grid-template-columns:1fr 1fr}
+    .panel{padding:32px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .nav{height:76px}.menu.open{top:76px}
+    .logo{font-size:24px}
+    .stat .v{font-size:44px}
+    .legal{flex-direction:column;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><b>PRESS RELEASE</b>Acme AI announces its new Agent Studio — read the announcement →</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span>ACME AI</span></a>
+    <nav class="menu" id="menu">
+      <a href="#gaps">Solutions</a>
+      <a href="#family">Platform</a>
+      <a href="#results">Our Approach</a>
+      <a href="#cases">Industries</a>
+      <a href="#partners">Partners</a>
+      <a href="#">Insights</a>
+      <a href="#">Company</a>
+    </nav>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')"><img src="https://picsum.photos/id/1/800/800" width="24" height="24"></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="streak" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FF8A00" stop-opacity="0"/><stop offset=".5" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF8A00" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" y1="180" x2="380" y2="420" stroke="url(#g)" stroke-width="2"/>
+  </svg>
+  <div class="wrap">
+    <h1><span class="o">Close the Context Gap.</span><br>Turn AI Pilots Into Real Outcomes.</h1>
+    <p class="sub">We are a data and AI engineering company helping enterprises put trustworthy, agentic AI into production.</p>
+    <a href="#family" class="btn">Discover More</a>
+    <p class="faint" style="margin-top:24px">Trusted by Fortune 500 teams across finance, healthcare and retail.</p>
+    <img class="hero-img" src="https://picsum.photos/id/180/5000/3333">
+  </div>
+</section>
+
+<!-- GAPS -->
+<section class="gaps" id="gaps">
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:50px">Inside the Context Gap</p>
+
+    <div class="gap">
+      <div><h2>The<br><span class="b">Data</span><br>Gap</h2><p>Enterprise data is scattered across legacy systems, siloed and inconsistently governed — so AI can't use it.</p></div>
+      <div class="sol"><p class="eyebrow">The Solution:</p><h3>Data Modernization</h3><p>Move legacy estates to modern cloud platforms with automated migration tooling.</p><ul><li>Automated code conversion</li><li>Validated, governed pipelines</li><li>AI-ready data products</li></ul></div>
+      <div class="num"><div class="big">01</div><div class="steps"><div class="on">Data</div><div>Semantic</div><div>Execution</div><div>Trust</div></div></div>
+    </div>
+
+    <div class="gap">
+      <div><h2>The<br><span class="b">Semantic</span><br>Gap</h2><p>Off-the-shelf models don't understand your business language, rules or institutional knowledge.</p></div>
+      <div class="sol"><p class="eyebrow">The Solution:</p><h3>Context Engineering</h3><p>Ground models in your domain with knowledge graphs, ontologies and retrieval.</p><ul><li>Enterprise knowledge layer</li><li>Domain ontologies</li><li>Retrieval & grounding</li></ul></div>
+      <div class="num"><div class="big">02</div><div class="steps"><div>Data</div><div class="on">Semantic</div><div>Execution</div><div>Trust</div></div></div>
+    </div>
+
+    <div class="gap">
+      <div><h2>The<br><span class="b">Execution</span><br>Gap</h2><p>Agents lose context across steps, break on edge cases and stall before they reach production.</p></div>
+      <div class="sol"><p class="eyebrow">The Solution:</p><h3>Agent Orchestration</h3><p>Coordinate multi-agent workflows with memory, tools and human checkpoints.</p><ul><li>Multi-agent workflows</li><li>Shared state & memory</li><li>Human-in-the-loop</li></ul></div>
+      <div class="num"><div class="big">03</div><div class="steps"><div>Data</div><div>Semantic</div><div class="on">Execution</div><div>Trust</div></div></div>
+    </div>
+
+    <div class="gap">
+      <div><h2>The<br><span class="b">Trust</span><br>Gap</h2><p>Without guardrails, auditability and policy controls, AI can't be deployed in regulated work.</p></div>
+      <div class="sol"><p class="eyebrow">The Solution:</p><h3>Trust by Design</h3><p>Embed governance, evaluation and observability from day one.</p><ul><li>Policy guardrails</li><li>Continuous evaluation</li><li>Full audit trail</li></ul></div>
+      <div class="num"><div class="big">04</div><div class="steps"><div>Data</div><div>Semantic</div><div>Execution</div><div class="on">Trust</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY -->
+<section class="family" id="family">
+  <div class="wrap">
+    <h2 class="mark">NOVA™</h2>
+    <div class="family-grid">
+      <div>
+        <h3>AI Platform & Services</h3>
+        <p>Software-led products and expert teams that make your data AI-ready and take agentic AI from prototype to production.</p>
+        <a href="#" class="btn">Explore the Platform</a>
+      </div>
+      <div>
+        <div class="pillars" id="pillars">
+          <button class="on" data-c="Domain-aware agents that reason over your data, documents and systems — not just generic prompts.">Intelligence</button>
+          <button data-c="Reusable blueprints, accelerators and patterns that cut delivery time from months to weeks.">Frameworks</button>
+          <button data-c="Cloud-agnostic and model-agnostic. Run on the stack you already have, swap models any time.">Flexibility</button>
+          <button data-c="Our engineers work alongside your teams and stay accountable for outcomes, not just hours.">Accountability</button>
+        </div>
+        <p class="pillar-copy" id="pillarCopy">Domain-aware agents that reason over your data, documents and systems — not just generic prompts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="wrap">
+    <h2>Not Just Pilots.<br>Enterprise-Scale<br>Results.</h2>
+    <div class="stats">
+      <div class="stat"><div class="v" data-n="70">0%</div><div class="l">Faster legacy migration</div></div>
+      <div class="stat"><div class="v" data-n="50">0%</div><div class="l">Lower delivery cost</div></div>
+      <div class="stat"><div class="v" data-n="200">0+</div><div class="l">Enterprise programs delivered</div></div>
+      <div class="stat"><div class="v" data-n="15">0+</div><div class="l">Years in data engineering</div></div>
+    </div>
+    <h5 style="margin-top:80px;font-size:28px" id="results">From the field</h5>
+  </div>
+</section>
+<div class="wrap gallery">
+  <img src="https://picsum.photos/id/0/4000/2667">
+  <img src="https://picsum.photos/id/2/4000/2667">
+  <img src="https://picsum.photos/id/3/4000/2667">
+  <img src="https://picsum.photos/id/4/4000/2667">
+</div>
+
+<!-- LIGHT -->
+<section class="light">
+  <div class="wrap">
+    <h2>Enterprise Scale, Startup Speed</h2>
+    <div class="light-grid">
+      <div>
+        <p>Large integrators bring scale but rely on manual, labor-heavy programs. Small boutiques move fast but can't carry mission-critical workloads.</p>
+        <p>We combine both: automation software that removes repetitive effort, and embedded engineering pods that take AI from pilot to production without hand-offs.</p>
+      </div>
+      <div class="quote"><span class="q">“</span><blockquote>A genuine partner from the first day — hands-on, committed, and focused on getting it live.<cite>VP of Data Platforms, Global Retailer (sample)</cite></blockquote></div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <h2>Mission-Critical Use Cases</h2>
+    <div class="tabs" id="tabs">
+      <div class="on" data-t="0">Financial Services</div>
+      <div data-t="1">Healthcare</div>
+      <div data-t="2">Retail</div>
+      <div data-t="3">Manufacturing</div>
+    </div>
+    <div class="panel on"><div><h3>Financial Services</h3><p>Secure, autonomous workflows for risk, compliance and customer operations — with complete auditability.</p></div><ul><li><b>01</b>KYC & onboarding automation</li><li><b>02</b>Fraud signal triage</li><li><b>03</b>Regulatory reporting agents</li></ul></div>
+    <div class="panel"><div><h3>Healthcare</h3><p>Context-aware AI for clinical and administrative work, built on governed, compliant data.</p></div><ul><li><b>01</b>Prior authorization</li><li><b>02</b>Claims intelligence</li><li><b>03</b>Clinical document summarization</li></ul></div>
+    <div class="panel"><div><h3>Retail</h3><p>Agents that connect merchandising, supply chain and customer data for faster decisions.</p></div><ul><li><b>01</b>Demand forecasting</li><li><b>02</b>Catalog enrichment</li><li><b>03</b>Customer service copilots</li></ul></div>
+    <div class="panel"><div><h3>Manufacturing</h3><p>Operational AI on the plant floor and in the back office, grounded in sensor and ERP data.</p></div><ul><li><b>01</b>Predictive maintenance</li><li><b>02</b>Quality inspection</li><li><b>03</b>Supplier risk monitoring</li></ul></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partners">
+  <div class="wrap">
+    <p class="eyebrow">Technology Partners</p>
+    <div class="logos"><div><img src="https://picsum.photos/id/10/1200/1200"></div><div><img src="https://picsum.photos/id/11/1200/1200"></div><div><img src="https://picsum.photos/id/12/1200/1200"></div><div><img src="https://picsum.photos/id/13/1200/1200"></div></div>
+    <p class="faint" style="margin-top:24px">Want to partner with us? <a href="javascript:void(0)">Click here</a>.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready to Make AI Actually Work?</h2>
+    <a href="#" class="btn">Talk to an Expert</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a href="#" class="logo"><span>ACME AI</span></a><p class="faint" style="margin-top:18px;max-width:300px">Data and AI engineering for the agentic enterprise.</p>
+        <div class="news"><input type="email" placeholder="Your email"><div onclick="alert('Subscribed!')">Subscribe</div></div>
+        <p class="tiny" style="margin-top:14px"><a href="#"></a><a href="#">in</a><a href="#">x</a><a href="#">yt</a> <a href="#">Read more</a> <a href="#">Read more</a></p>
+      </div>
+      <div><h4>Solutions</h4><ul><li><a href="#">Modernize</a></li><li><a href="#">Engineer</a></li><li><a href="#">Orchestrate</a></li><li><a href="#">Govern</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><h4>Insights</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Case Studies</a></li><li><a href="#">Reports</a></li><li><a href="#">Events</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Acme AI. Demo page.</span><span>Privacy · Terms · Cookies</span></div>
+  </div>
+</footer>
+
+<script>
+  // "Analytics bootstrap" — blocks the main thread for ~800ms
+  (function(){const end=performance.now()+800;let x=0;while(performance.now()<end){x+=Math.sqrt(Math.random())}window.__x=x})();
+  console.error('Analytics: failed to load tracking config (404)');
+  window.addEventListener('unload',()=>{localStorage.setItem('lastVisit',Date.now())});
+
+  // Late promo bar pushes the whole page down (layout shift)
+  setTimeout(()=>{const p=document.createElement('div');p.style.cssText='background:#FF8A00;color:#26272B;padding:28px;text-align:center;font-weight:700';p.textContent='Limited offer: free AI readiness assessment for new customers';document.body.prepend(p)},1500);
+
+  // Pillar toggles
+  const pc=document.getElementById('pillarCopy');
+  document.querySelectorAll('#pillars button').forEach(b=>b.addEventListener('mouseenter',sel));
+  document.querySelectorAll('#pillars button').forEach(b=>b.addEventListener('click',sel));
+  function sel(e){document.querySelectorAll('#pillars button').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on');pc.textContent=e.currentTarget.dataset.c}
+
+  // Use-case tabs
+  const panels=document.querySelectorAll('.panel');
+  document.querySelectorAll('#tabs div').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#tabs div').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    panels.forEach((p,i)=>p.classList.toggle('on',i==b.dataset.t));
+  });
+
+  // Count-up stats
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;const el=en.target,n=+el.dataset.n,suf=el.textContent.replace(/[0-9]/g,'');let t0=null;
+    const step=ts=>{t0??=ts;const p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);io.unobserve(el);
+  }),{threshold:.5});
+  document.querySelectorAll('.stat .v').forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
