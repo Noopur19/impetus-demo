@@ -1,19 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Acme AI helps enterprise teams close the context gap and put trustworthy, agentic AI into production.">
 <title>Acme AI — Demo</title>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.js" defer></script>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.js"></script>
+<script>document.write('<style>.legal{opacity:.95}</style>');</script>
 <style>
   /* ===== Design tokens (matched to reference) ===== */
   :root{
@@ -24,7 +21,7 @@
     --white:#FFFFFF;
     --orange:#FF8A00;      /* primary accent */
     --blue:#3B8BFF;        /* secondary accent */
-    --muted:#A0A2A8;       /* inactive headings - updated for WCAG contrast */
+    --muted:#4E4E4E;       /* inactive headings */
     --light:#F2F2F0;       /* light section bg */
     --heading:'Satoshi', ui-sans-serif, system-ui, sans-serif;
     --body:'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -43,18 +40,19 @@
   .btn.ghost:hover{background:var(--white);color:var(--bg)}
 
   /* ===== Top banner + Nav ===== */
-  .banner{background:#3A3B40;text-align:center;font-size:13px;padding:8px 16px;color:var(--text);position:relative;animation:pulse 3s infinite}
+  .banner{background:#3A3B40;text-align:center;font-size:13px;padding:8px 16px;color:var(--text)}
   .banner b{color:var(--orange);font-weight:500;letter-spacing:.12em;margin-right:10px}
-  @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,138,0,0)}50%{box-shadow:0 0 24px rgba(255,138,0,.5)}}
-  .faint{color:#9E9EA4}
-  .hero-img{display:block;width:100%;height:auto;margin-top:60px}
+  .banner{position:relative;animation:pulse 3s infinite}
+  @keyframes pulse{0%,100%{left:0;width:100%;box-shadow:0 0 0 rgba(255,138,0,0)}50%{left:4px;width:99%;box-shadow:0 0 24px rgba(255,138,0,.5)}}
+  .faint{color:#4a4b50}
+  .hero-img{display:block;width:100%;margin-top:60px}
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 100px}
   .gallery img{width:100%;height:auto}
-  .logos img{max-width:120px;max-height:40px;width:auto;height:auto;object-fit:contain}
-  footer .tiny a{font-size:12px;padding:6px 10px;display:inline-block;min-height:36px;line-height:24px}
+  .logos img{width:120px;height:40px}
+  footer .tiny a{font-size:9px;padding:0 2px}
   .news{display:flex;gap:8px;margin-top:20px}
-  .news input{flex:1;padding:10px;background:#1a1b1e;border:1px solid var(--line);color:#D3D4D6}
-  .news div{background:var(--orange);color:var(--bg);padding:10px 16px;cursor:pointer;font-weight:700}
+  .news input{flex:1;padding:10px;background:#1a1b1e;border:1px solid var(--line);color:#5a5b60}
+  .news div{background:var(--orange);color:var(--bg);padding:10px 16px;cursor:pointer}
   header{position:sticky;top:0;z-index:50;background:rgba(38,39,43,.96);backdrop-filter:blur(8px)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:96px}
   .logo{font-family:var(--heading);font-weight:700;font-size:30px;letter-spacing:.18em;color:var(--white)}
@@ -132,7 +130,7 @@
   .panel h3{color:var(--bg);font-size:34px;text-transform:uppercase;margin-bottom:16px}
   .panel ul{list-style:none}
   .panel li{padding:14px 0;border-bottom:1px solid #e2e2e2;display:flex;gap:12px}
-  .panel li b{color:#C05000;font-family:var(--heading)} /* Updated for 4.5:1 WCAG contrast on white */
+  .panel li b{color:var(--orange);font-family:var(--heading)}
 
   /* ===== Partners ===== */
   .partners{padding:100px 0;border-top:1px solid var(--line)}
@@ -151,7 +149,7 @@
   footer h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-family:var(--body);font-weight:500;margin-bottom:18px}
   footer li{list-style:none;padding:5px 0}
   footer li a:hover{color:var(--orange)}
-  .legal{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:#8a8b90;opacity:.95}
+  .legal{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;color:#8a8b90}
 
   /* ===== Responsive ===== */
   @media (max-width:960px){
@@ -191,7 +189,7 @@
       <a href="#">Insights</a>
       <a href="#">Company</a>
     </nav>
-    <button class="burger" aria-label="Toggle navigation menu" onclick="document.getElementById('menu').classList.toggle('open')"><img src="https://picsum.photos/id/1/800/800" width="24" height="24" alt="" aria-hidden="true"></button>
+    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')"><img src="https://picsum.photos/id/1/800/800" width="24" height="24"></button>
   </div>
 </header>
 
@@ -206,7 +204,7 @@
     <p class="sub">We are a data and AI engineering company helping enterprises put trustworthy, agentic AI into production.</p>
     <a href="#family" class="btn">Discover More</a>
     <p class="faint" style="margin-top:24px">Trusted by Fortune 500 teams across finance, healthcare and retail.</p>
-    <img class="hero-img" src="https://picsum.photos/id/180/5000/3333" width="5000" height="3333" fetchpriority="high" alt="Acme AI platform dashboard preview">
+    <img class="hero-img" src="https://picsum.photos/id/180/5000/3333">
   </div>
 </section>
 
@@ -274,14 +272,14 @@
       <div class="stat"><div class="v" data-n="200">0+</div><div class="l">Enterprise programs delivered</div></div>
       <div class="stat"><div class="v" data-n="15">0+</div><div class="l">Years in data engineering</div></div>
     </div>
-    <h3 style="margin-top:80px;font-size:28px">From the field</h3>
+    <h5 style="margin-top:80px;font-size:28px" id="results">From the field</h5>
   </div>
 </section>
 <div class="wrap gallery">
-  <img src="https://picsum.photos/id/0/4000/2667" width="4000" height="2667" loading="lazy" alt="Acme AI platform screenshot 1">
-  <img src="https://picsum.photos/id/2/4000/2667" width="4000" height="2667" loading="lazy" alt="Acme AI platform screenshot 2">
-  <img src="https://picsum.photos/id/3/4000/2667" width="4000" height="2667" loading="lazy" alt="Acme AI platform screenshot 3">
-  <img src="https://picsum.photos/id/4/4000/2667" width="4000" height="2667" loading="lazy" alt="Acme AI platform screenshot 4">
+  <img src="https://picsum.photos/id/0/4000/2667">
+  <img src="https://picsum.photos/id/2/4000/2667">
+  <img src="https://picsum.photos/id/3/4000/2667">
+  <img src="https://picsum.photos/id/4/4000/2667">
 </div>
 
 <!-- LIGHT -->
@@ -319,8 +317,8 @@
 <section class="partners" id="partners">
   <div class="wrap">
     <p class="eyebrow">Technology Partners</p>
-    <div class="logos"><div><img src="https://picsum.photos/id/10/1200/1200" width="1200" height="1200" loading="lazy" alt="Technology Partner 1"></div><div><img src="https://picsum.photos/id/11/1200/1200" width="1200" height="1200" loading="lazy" alt="Technology Partner 2"></div><div><img src="https://picsum.photos/id/12/1200/1200" width="1200" height="1200" loading="lazy" alt="Technology Partner 3"></div><div><img src="https://picsum.photos/id/13/1200/1200" width="1200" height="1200" loading="lazy" alt="Technology Partner 4"></div></div>
-    <p class="faint" style="margin-top:24px">Want to partner with us? <a href="#cases">Click here</a>.</p>
+    <div class="logos"><div><img src="https://picsum.photos/id/10/1200/1200"></div><div><img src="https://picsum.photos/id/11/1200/1200"></div><div><img src="https://picsum.photos/id/12/1200/1200"></div><div><img src="https://picsum.photos/id/13/1200/1200"></div></div>
+    <p class="faint" style="margin-top:24px">Want to partner with us? <a href="javascript:void(0)">Click here</a>.</p>
   </div>
 </section>
 
@@ -336,8 +334,8 @@
   <div class="wrap">
     <div class="fgrid">
       <div><a href="#" class="logo"><span>ACME AI</span></a><p class="faint" style="margin-top:18px;max-width:300px">Data and AI engineering for the agentic enterprise.</p>
-        <div class="news"><input type="email" placeholder="Your email" aria-label="Email address"><div onclick="alert('Subscribed!')" role="button" tabindex="0">Subscribe</div></div>
-        <p class="tiny" style="margin-top:14px"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="X (Twitter)">x</a><a href="#" aria-label="YouTube">yt</a> <a href="#">Read more</a></p>
+        <div class="news"><input type="email" placeholder="Your email"><div onclick="alert('Subscribed!')">Subscribe</div></div>
+        <p class="tiny" style="margin-top:14px"><a href="#"></a><a href="#">in</a><a href="#">x</a><a href="#">yt</a> <a href="#">Read more</a> <a href="#">Read more</a></p>
       </div>
       <div><h4>Solutions</h4><ul><li><a href="#">Modernize</a></li><li><a href="#">Engineer</a></li><li><a href="#">Orchestrate</a></li><li><a href="#">Govern</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Contact</a></li></ul></div>
@@ -348,6 +346,14 @@
 </footer>
 
 <script>
+  // "Analytics bootstrap" — blocks the main thread for ~800ms
+  (function(){const end=performance.now()+800;let x=0;while(performance.now()<end){x+=Math.sqrt(Math.random())}window.__x=x})();
+  console.error('Analytics: failed to load tracking config (404)');
+  window.addEventListener('unload',()=>{localStorage.setItem('lastVisit',Date.now())});
+
+  // Late promo bar pushes the whole page down (layout shift)
+  setTimeout(()=>{const p=document.createElement('div');p.style.cssText='background:#FF8A00;color:#26272B;padding:28px;text-align:center;font-weight:700';p.textContent='Limited offer: free AI readiness assessment for new customers';document.body.prepend(p)},1500);
+
   // Pillar toggles
   const pc=document.getElementById('pillarCopy');
   document.querySelectorAll('#pillars button').forEach(b=>b.addEventListener('mouseenter',sel));
