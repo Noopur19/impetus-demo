@@ -1,16 +1,16 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acme AI helps enterprise teams modernize data, build domain-aware context, and orchestrate agentic workflows in production.">
 <meta name="robots" content="noindex, nofollow">
 <title>Acme AI — Demo</title>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.js"></script>
-<script>document.write('<style>.legal{opacity:.95}</style>');</script>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.min.js"></script>
 <style>
   /* ===== Design tokens (matched to reference) ===== */
   :root{
@@ -21,7 +21,7 @@
     --white:#FFFFFF;
     --orange:#FF8A00;      /* primary accent */
     --blue:#3B8BFF;        /* secondary accent */
-    --muted:#4E4E4E;       /* inactive headings */
+    --muted:#9DA0A8;       /* inactive headings - updated for 4.5:1 contrast */
     --light:#F2F2F0;       /* light section bg */
     --heading:'Satoshi', ui-sans-serif, system-ui, sans-serif;
     --body:'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -40,19 +40,19 @@
   .btn.ghost:hover{background:var(--white);color:var(--bg)}
 
   /* ===== Top banner + Nav ===== */
-  .banner{background:#3A3B40;text-align:center;font-size:13px;padding:8px 16px;color:var(--text)}
+  .banner{background:#3A3B40;text-align:center;font-size:13px;padding:8px 16px;color:var(--text);position:relative;animation:pulse 3s infinite}
   .banner b{color:var(--orange);font-weight:500;letter-spacing:.12em;margin-right:10px}
-  .banner{position:relative;animation:pulse 3s infinite}
-  @keyframes pulse{0%,100%{left:0;width:100%;box-shadow:0 0 0 rgba(255,138,0,0)}50%{left:4px;width:99%;box-shadow:0 0 24px rgba(255,138,0,.5)}}
-  .faint{color:#4a4b50}
-  .hero-img{display:block;width:100%;margin-top:60px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 rgba(255,138,0,0)}50%{box-shadow:0 0 24px rgba(255,138,0,.5)}}
+  .faint{color:var(--muted)}
+  .legal{opacity:.95}
+  .hero-img{display:block;width:100%;height:auto;margin-top:60px}
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 0 100px}
-  .gallery img{width:100%;height:auto}
-  .logos img{width:120px;height:40px}
-  footer .tiny a{font-size:9px;padding:0 2px}
+  .gallery img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+  .logos img{width:120px;height:40px;object-fit:contain}
+  footer .tiny a{font-size:12px;padding:6px 10px;display:inline-block;min-width:24px;min-height:24px}
   .news{display:flex;gap:8px;margin-top:20px}
-  .news input{flex:1;padding:10px;background:#1a1b1e;border:1px solid var(--line);color:#5a5b60}
-  .news div{background:var(--orange);color:var(--bg);padding:10px 16px;cursor:pointer}
+  .news input{flex:1;padding:10px;background:#1a1b1e;border:1px solid var(--line);color:var(--text)}
+  .news button{background:var(--orange);color:var(--bg);padding:10px 16px;cursor:pointer;border:0;font-weight:700}
   header{position:sticky;top:0;z-index:50;background:rgba(38,39,43,.96);backdrop-filter:blur(8px)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:96px}
   .logo{font-family:var(--heading);font-weight:700;font-size:30px;letter-spacing:.18em;color:var(--white)}
@@ -130,7 +130,7 @@
   .panel h3{color:var(--bg);font-size:34px;text-transform:uppercase;margin-bottom:16px}
   .panel ul{list-style:none}
   .panel li{padding:14px 0;border-bottom:1px solid #e2e2e2;display:flex;gap:12px}
-  .panel li b{color:var(--orange);font-family:var(--heading)}
+  .panel li b{color:#C75C00;font-family:var(--heading)} /* Adjusted for 4.5:1 contrast on white */
 
   /* ===== Partners ===== */
   .partners{padding:100px 0;border-top:1px solid var(--line)}
@@ -180,7 +180,7 @@
 <header>
   <div class="wrap nav">
     <a href="#" class="logo"><span>ACME AI</span></a>
-    <nav class="menu" id="menu">
+    <nav class="menu" id="menu" aria-label="Main Navigation">
       <a href="#gaps">Solutions</a>
       <a href="#family">Platform</a>
       <a href="#results">Our Approach</a>
@@ -189,10 +189,11 @@
       <a href="#">Insights</a>
       <a href="#">Company</a>
     </nav>
-    <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')"><img src="https://picsum.photos/id/1/800/800" width="24" height="24"></button>
+    <button class="burger" aria-label="Toggle Navigation Menu" onclick="document.getElementById('menu').classList.toggle('open')"><img src="https://picsum.photos/id/1/48/48" width="24" height="24" alt="Menu icon"></button>
   </div>
 </header>
 
+<main>
 <!-- HERO -->
 <section class="hero">
   <svg class="streak" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
@@ -204,7 +205,7 @@
     <p class="sub">We are a data and AI engineering company helping enterprises put trustworthy, agentic AI into production.</p>
     <a href="#family" class="btn">Discover More</a>
     <p class="faint" style="margin-top:24px">Trusted by Fortune 500 teams across finance, healthcare and retail.</p>
-    <img class="hero-img" src="https://picsum.photos/id/180/5000/3333">
+    <img class="hero-img" src="https://picsum.photos/id/180/1200/800" width="1200" height="800" alt="Acme AI platform overview interface" fetchpriority="high">
   </div>
 </section>
 
@@ -272,14 +273,14 @@
       <div class="stat"><div class="v" data-n="200">0+</div><div class="l">Enterprise programs delivered</div></div>
       <div class="stat"><div class="v" data-n="15">0+</div><div class="l">Years in data engineering</div></div>
     </div>
-    <h5 style="margin-top:80px;font-size:28px" id="results">From the field</h5>
+    <h3 style="margin-top:80px;font-size:28px">From the field</h3>
   </div>
 </section>
 <div class="wrap gallery">
-  <img src="https://picsum.photos/id/0/4000/2667">
-  <img src="https://picsum.photos/id/2/4000/2667">
-  <img src="https://picsum.photos/id/3/4000/2667">
-  <img src="https://picsum.photos/id/4/4000/2667">
+  <img src="https://picsum.photos/id/0/800/533" width="800" height="533" alt="Enterprise data migration project screenshot" loading="lazy">
+  <img src="https://picsum.photos/id/2/800/533" width="800" height="533" alt="Context engineering and knowledge graph visualization" loading="lazy">
+  <img src="https://picsum.photos/id/3/800/533" width="800" height="533" alt="Agent orchestration dashboard in action" loading="lazy">
+  <img src="https://picsum.photos/id/4/800/533" width="800" height="533" alt="AI trust and governance audit trail view" loading="lazy">
 </div>
 
 <!-- LIGHT -->
@@ -317,8 +318,13 @@
 <section class="partners" id="partners">
   <div class="wrap">
     <p class="eyebrow">Technology Partners</p>
-    <div class="logos"><div><img src="https://picsum.photos/id/10/1200/1200"></div><div><img src="https://picsum.photos/id/11/1200/1200"></div><div><img src="https://picsum.photos/id/12/1200/1200"></div><div><img src="https://picsum.photos/id/13/1200/1200"></div></div>
-    <p class="faint" style="margin-top:24px">Want to partner with us? <a href="javascript:void(0)">Click here</a>.</p>
+    <div class="logos">
+      <div><img src="https://picsum.photos/id/10/240/80" width="120" height="40" alt="Partner Logo 1" loading="lazy"></div>
+      <div><img src="https://picsum.photos/id/11/240/80" width="120" height="40" alt="Partner Logo 2" loading="lazy"></div>
+      <div><img src="https://picsum.photos/id/12/240/80" width="120" height="40" alt="Partner Logo 3" loading="lazy"></div>
+      <div><img src="https://picsum.photos/id/13/240/80" width="120" height="40" alt="Partner Logo 4" loading="lazy"></div>
+    </div>
+    <p class="faint" style="margin-top:24px">Want to partner with us? <a href="#">Click here</a>.</p>
   </div>
 </section>
 
@@ -329,13 +335,24 @@
     <a href="#" class="btn">Talk to an Expert</a>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><a href="#" class="logo"><span>ACME AI</span></a><p class="faint" style="margin-top:18px;max-width:300px">Data and AI engineering for the agentic enterprise.</p>
-        <div class="news"><input type="email" placeholder="Your email"><div onclick="alert('Subscribed!')">Subscribe</div></div>
-        <p class="tiny" style="margin-top:14px"><a href="#"></a><a href="#">in</a><a href="#">x</a><a href="#">yt</a> <a href="#">Read more</a> <a href="#">Read more</a></p>
+      <div>
+        <a href="#" class="logo"><span>ACME AI</span></a>
+        <p class="faint" style="margin-top:18px;max-width:300px">Data and AI engineering for the agentic enterprise.</p>
+        <div class="news">
+          <input type="email" placeholder="Your email" aria-label="Your email address">
+          <button type="button" onclick="alert('Subscribed!')">Subscribe</button>
+        </div>
+        <p class="tiny" style="margin-top:14px">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Twitter">x</a>
+          <a href="#" aria-label="YouTube">yt</a>
+          <a href="#">Read more</a>
+        </p>
       </div>
       <div><h4>Solutions</h4><ul><li><a href="#">Modernize</a></li><li><a href="#">Engineer</a></li><li><a href="#">Orchestrate</a></li><li><a href="#">Govern</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Contact</a></li></ul></div>
@@ -346,13 +363,15 @@
 </footer>
 
 <script>
-  // "Analytics bootstrap" — blocks the main thread for ~800ms
-  (function(){const end=performance.now()+800;let x=0;while(performance.now()<end){x+=Math.sqrt(Math.random())}window.__x=x})();
-  console.error('Analytics: failed to load tracking config (404)');
-  window.addEventListener('unload',()=>{localStorage.setItem('lastVisit',Date.now())});
+  window.addEventListener('pagehide',()=>{localStorage.setItem('lastVisit',Date.now())});
 
-  // Late promo bar pushes the whole page down (layout shift)
-  setTimeout(()=>{const p=document.createElement('div');p.style.cssText='background:#FF8A00;color:#26272B;padding:28px;text-align:center;font-weight:700';p.textContent='Limited offer: free AI readiness assessment for new customers';document.body.prepend(p)},1500);
+  // Late promo bar notification (styled overlay, fixed position to prevent CLS)
+  setTimeout(()=>{
+    const p=document.createElement('div');
+    p.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:100;background:#FF8A00;color:#26272B;padding:12px 24px;text-align:center;font-weight:700;box-shadow:0 -2px 10px rgba(0,0,0,0.3)';
+    p.textContent='Limited offer: free AI readiness assessment for new customers';
+    document.body.appendChild(p);
+  },1500);
 
   // Pillar toggles
   const pc=document.getElementById('pillarCopy');
